@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { text-align: center; font-family: Arial, sans-serif; }
+        #gameCanvas { border: 5px solid #333; background-color: #e0f7fa; margin-top: 20px; }
+        #announcer { font-size: 24px; font-weight: bold; color: #d32f2f; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>কান্ট্রি ব্যাটল গেম</h1>
+    <div id="announcer">গেম শুরু হচ্ছে...</div>
+    <canvas id="gameCanvas" width="500" height="500"></canvas>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const countries = [
+            { name: "বাংলাদেশ", color: "green" },
+            { name: "মালয়েশিয়া", color: "blue" },
+            { name: "ভিয়েতনাম", color: "red" },
+            { name: "ভুটান", color: "orange" },
+            { name: "জাপান", color: "purple" }
+        ];
+
+        function playWinnerVoice(name) {
+            const utterance = new SpeechSynthesisUtterance("বিজয়ী হয়েছে " + name);
+            utterance.lang = 'bn-BD'; // বাংলা ভাষা সেট করা
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function runBattle() {
+            // বৃত্তের ভেতর লড়াইয়ের অ্যানিমেশন লজিক
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.beginPath();
+            ctx.arc(250, 250, 200, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // বিজয়ী নির্ধারণ
+            const winner = countries[Math.floor(Math.random() * countries.length)];
+            document.getElementById('announcer').innerText = "বর্তমান বিজয়ী: " + winner.name;
+            
+            // ভয়েস আউটপুট
+            playWinnerVoice(winner.name);
+        }
+
+        // ৪০ সেকেন্ড পর পর অটোমেটিক গেম রিস্টার্ট
+        setInterval(runBattle, 40000);
+        runBattle(); // প্রথমবার চালানোর জন্য
+    </script>
+</body>
+</html>
