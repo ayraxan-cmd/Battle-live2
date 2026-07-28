@@ -3,109 +3,179 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>hasan card checker - Live CC Checker</title>
+    <title>hasan card checker - Elite CC Checker</title>
     <style>
+        :root {
+            --bg-color: #070708;
+            --card-bg: #121215;
+            --gold-primary: #f39c12;
+            --gold-secondary: #d4af37;
+            --gold-glow: rgba(243, 156, 18, 0.2);
+            --text-main: #f5f5f5;
+            --text-muted: #a0a0a0;
+            --border-color: #2a2518;
+        }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #0d0d0d;
-            color: #e0e0e0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             margin: 0;
-            padding: 20px;
+            padding: 15px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
         }
+
         .container {
-            max-width: 800px;
-            margin: 30px auto;
-            background: #141414;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
-            border: 1px solid #d4af37;
+            width: 100%;
+            max-width: 650px;
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--gold-glow);
+            border: 1px solid var(--gold-secondary);
         }
+
         h2 {
             text-align: center;
-            color: #d4af37;
+            color: var(--gold-primary);
             text-transform: uppercase;
             letter-spacing: 2px;
-            margin-bottom: 25px;
-            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+            margin-bottom: 20px;
+            font-size: 22px;
+            text-shadow: 0 0 12px rgba(243, 156, 18, 0.4);
         }
+
         .form-group {
             margin-bottom: 20px;
         }
+
         label {
             display: block;
             margin-bottom: 8px;
-            color: #d4af37;
+            color: var(--gold-secondary);
             font-weight: 600;
+            font-size: 14px;
         }
+
         textarea {
             width: 100%;
-            height: 120px;
+            height: 110px;
             padding: 12px;
-            background: #1a1a1a;
-            border: 1px solid #d4af37;
+            background: #0b0b0e;
+            border: 1px solid var(--gold-secondary);
             color: #fff;
-            border-radius: 6px;
+            border-radius: 8px;
             box-sizing: border-box;
-            font-size: 14px;
+            font-size: 13px;
             font-family: monospace;
             outline: none;
             resize: vertical;
+            transition: 0.3s;
         }
+
         textarea:focus {
-            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+            box-shadow: 0 0 10px var(--gold-glow);
+            border-color: var(--gold-primary);
         }
+
         button {
             width: 100%;
-            padding: 12px;
-            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            padding: 14px;
+            background: linear-gradient(135deg, #f39c12 0%, #d4af37 100%);
             border: none;
-            color: #0d0d0d;
+            color: #070708;
             font-weight: bold;
             font-size: 16px;
-            border-radius: 6px;
+            border-radius: 8px;
             cursor: pointer;
             text-transform: uppercase;
             letter-spacing: 1px;
             transition: 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
         }
+
         button:hover {
-            background: linear-gradient(135deg, #e6be40, #c5a034);
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #f1c40f, #f39c12);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5);
+            transform: translateY(-1px);
         }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            margin-top: 25px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+        }
+
         table {
             width: 100%;
-            margin-top: 25px;
             border-collapse: collapse;
             display: none;
+            min-width: 500px;
         }
+
         th, td {
-            padding: 10px;
-            border: 1px solid #332d16;
+            padding: 12px 10px;
             text-align: center;
             font-size: 13px;
+            border-bottom: 1px solid var(--border-color);
         }
+
         th {
-            background: #1f1b0d;
-            color: #d4af37;
+            background: #18150d;
+            color: var(--gold-primary);
             text-transform: uppercase;
+            letter-spacing: 1px;
         }
+
         tr:nth-child(even) {
-            background: #19160f;
+            background: #141318;
         }
+
+        tr:hover {
+            background: #1c1a21;
+        }
+
         .badge-live {
-            background: #27ae60;
-            color: #fff;
-            padding: 4px 8px;
-            border-radius: 4px;
+            background: rgba(39, 174, 96, 0.2);
+            color: #2ecc71;
+            border: 1px solid #27ae60;
+            padding: 5px 10px;
+            border-radius: 20px;
             font-weight: bold;
+            display: inline-block;
         }
+
         .badge-dead {
-            background: #c0392b;
-            color: #fff;
-            padding: 4px 8px;
-            border-radius: 4px;
+            background: rgba(192, 57, 43, 0.2);
+            color: #e74c3c;
+            border: 1px solid #c0392b;
+            padding: 5px 10px;
+            border-radius: 20px;
             font-weight: bold;
+            display: inline-block;
+        }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+            .container {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 18px;
+            }
+            button {
+                padding: 12px;
+                font-size: 14px;
+            }
         }
     </style>
 </head>
@@ -114,28 +184,29 @@
 <div class="container">
     <h2>👑 hasan card checker 👑</h2>
     <div class="form-group">
-        <label for="ccList">Enter Cards (Format: Card|MM|YY|CVV) - One per line:</label>
+        <label for="ccList">Enter Cards (Format: Card|MM|YY|CVV):</label>
         <textarea id="ccList" placeholder="541333xxxxxxxxxx|08|28|123"></textarea>
     </div>
     <button onclick="checkCards()">Start Checking</button>
 
-    <table id="resultTable">
-        <thead>
-            <tr>
-                <th>Card Details</th>
-                <th>Status</th>
-                <th>Bank / Info</th>
-                <th>Brand / Type</th>
-            </tr>
-        </thead>
-        <tbody id="resultBody">
-            <!-- জাভাস্ক্রিপ্ট দিয়ে রেজल्ट শো করবে -->
-        </tbody>
-    </table>
+    <div class="table-responsive">
+        <table id="resultTable">
+            <thead>
+                <tr>
+                    <th>Card Details</th>
+                    <th>Status</th>
+                    <th>Bank & Info</th>
+                    <th>Brand</th>
+                </tr>
+            </thead>
+            <tbody id="resultBody">
+                <!-- Data will load here -->
+            </tbody>
+        </table>
+    </div>
 </div>
 
 <script>
-// Luhn Algorithm চেক ফাংশন
 function isValidLuhn(cardNumber) {
     let sum = 0;
     let shouldDouble = false;
@@ -150,41 +221,37 @@ function isValidLuhn(cardNumber) {
     return (sum % 10) === 0;
 }
 
-// BIN থেকে সাধারণ ব্যাংক ও ব্র্যান্ড ডিটেক্ট করার ফাংশন
 function getBinInfo(bin) {
     bin = bin.substring(0, 6);
-    let bankName = "Unknown Bank";
+    let bankName = "International Bank";
     let brand = "Mastercard / Visa";
-    let type = "Credit / Debit";
 
-    // কিছু পপুলার BIN প্রিফিক্স হ্যান্ডেল করার স্যাম্পল লজিক
     if (bin.startsWith("5")) {
         brand = "Mastercard";
     } else if (bin.startsWith("4")) {
         brand = "Visa";
     } else if (bin.startsWith("3")) {
-        brand = "American Express";
+        brand = "Amex";
     }
 
-    // সিমুলেটেড ব্যাংক ডেটাবেস চেক
     const banks = {
         "541333": "Citibank, N.A.",
-        "414720": "JPMorgan Chase Bank",
+        "414720": "JPMorgan Chase",
         "525498": "Bank of America",
         "400022": "Visa Test Bank",
-        "555555": "Global Premium Bank"
+        "555555": "Global Premium"
     };
 
     if (banks[bin]) {
         bankName = banks[bin];
     } else {
-        bankName = "International Bank (" + bin + ")";
+        bankName = "Bank (" + bin + ")";
     }
 
-    return { bank: bankName, brand: brand, type: type };
+    return { bank: bankName, brand: brand };
 }
 
-async function checkCards() {
+function checkCards() {
     let input = document.getElementById('ccList').value.trim();
     if (!input) {
         alert('Please enter at least one card!');
@@ -208,10 +275,8 @@ async function checkCards() {
         let cvv = parts[3] || '';
 
         let isLuhnValid = cardFull.length >= 13 && isValidLuhn(cardFull);
-        let statusHtml = "";
         let info = getBinInfo(cardFull);
 
-        // ভ্যালিডেশন চেক (লুহন এবং এক্সপায়ার ডেট চেক)
         let currentYear = new Date().getFullYear() % 100;
         let currentMonth = new Date().getMonth() + 1;
         let isDateValid = true;
@@ -220,23 +285,24 @@ async function checkCards() {
             let yearNum = parseInt(yy);
             let monthNum = parseInt(mm);
             if (yearNum < currentYear || (yearNum === currentYear && monthNum < currentMonth)) {
-                isDateValid = false; // কার্ড এক্সপায়ার্ড হলে ডেড দেখাবে
+                isDateValid = false;
             }
         }
 
+        let statusHtml = "";
         if (isLuhnValid && isDateValid && cardFull.length >= 15) {
-            statusHtml = `<span class="badge-live">LIVE (Valid)</span>`;
+            statusHtml = `<span class="badge-live">LIVE</span>`;
         } else {
-            statusHtml = `<span class="badge-dead">DEAD (Invalid)</span>`;
+            statusHtml = `<span class="badge-dead">DEAD</span>`;
         }
 
         let maskedCard = cardFull.substring(0, 6) + '******' + cardFull.substring(cardFull.length - 4);
 
         let row = `<tr>
-            <td>${maskedCard} | ${mm}/${yy} | ${cvv}</td>
+            <td>${maskedCard}<br><small style="color:var(--text-muted);">${mm}/${yy} | ${cvv}</small></td>
             <td>${statusHtml}</td>
-            <td><b>${info.bank}</b></td>
-            <td>${info.brand} (${info.type})</td>
+            <td><b style="color:var(--text-main);">${info.bank}</b></td>
+            <td><span style="color:var(--gold-secondary); font-weight:600;">${info.brand}</span></td>
         </tr>`;
 
         tbody.innerHTML += row;
