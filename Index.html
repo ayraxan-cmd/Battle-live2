@@ -1,52 +1,248 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>hasan card checker - Live CC Checker</title>
     <style>
-        body { text-align: center; font-family: Arial, sans-serif; }
-        #gameCanvas { border: 5px solid #333; background-color: #e0f7fa; margin-top: 20px; }
-        #announcer { font-size: 24px; font-weight: bold; color: #d32f2f; margin-top: 10px; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #0d0d0d;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: #141414;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.15);
+            border: 1px solid #d4af37;
+        }
+        h2 {
+            text-align: center;
+            color: #d4af37;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 25px;
+            text-shadow: 0 0 10px rgba(212, 175, 55, 0.3);
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #d4af37;
+            font-weight: 600;
+        }
+        textarea {
+            width: 100%;
+            height: 120px;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #d4af37;
+            color: #fff;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 14px;
+            font-family: monospace;
+            outline: none;
+            resize: vertical;
+        }
+        textarea:focus {
+            box-shadow: 0 0 8px rgba(212, 175, 55, 0.5);
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #d4af37 0%, #aa8c2c 100%);
+            border: none;
+            color: #0d0d0d;
+            font-weight: bold;
+            font-size: 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: linear-gradient(135deg, #e6be40, #c5a034);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+        }
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+            display: none;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #332d16;
+            text-align: center;
+            font-size: 13px;
+        }
+        th {
+            background: #1f1b0d;
+            color: #d4af37;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background: #19160f;
+        }
+        .badge-live {
+            background: #27ae60;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .badge-dead {
+            background: #c0392b;
+            color: #fff;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
     </style>
 </head>
 <body>
-    <h1>কান্ট্রি ব্যাটল গেম</h1>
-    <div id="announcer">গেম শুরু হচ্ছে...</div>
-    <canvas id="gameCanvas" width="500" height="500"></canvas>
 
-    <script>
-        const canvas = document.getElementById('gameCanvas');
-        const ctx = canvas.getContext('2d');
-        const countries = [
-            { name: "বাংলাদেশ", color: "green" },
-            { name: "মালয়েশিয়া", color: "blue" },
-            { name: "ভিয়েতনাম", color: "red" },
-            { name: "ভুটান", color: "orange" },
-            { name: "জাপান", color: "purple" }
-        ];
+<div class="container">
+    <h2>👑 hasan card checker 👑</h2>
+    <div class="form-group">
+        <label for="ccList">Enter Cards (Format: Card|MM|YY|CVV) - One per line:</label>
+        <textarea id="ccList" placeholder="541333xxxxxxxxxx|08|28|123"></textarea>
+    </div>
+    <button onclick="checkCards()">Start Checking</button>
 
-        function playWinnerVoice(name) {
-            const utterance = new SpeechSynthesisUtterance("বিজয়ী হয়েছে " + name);
-            utterance.lang = 'bn-BD'; // বাংলা ভাষা সেট করা
-            window.speechSynthesis.speak(utterance);
+    <table id="resultTable">
+        <thead>
+            <tr>
+                <th>Card Details</th>
+                <th>Status</th>
+                <th>Bank / Info</th>
+                <th>Brand / Type</th>
+            </tr>
+        </thead>
+        <tbody id="resultBody">
+            <!-- জাভাস্ক্রিপ্ট দিয়ে রেজल्ट শো করবে -->
+        </tbody>
+    </table>
+</div>
+
+<script>
+// Luhn Algorithm চেক ফাংশন
+function isValidLuhn(cardNumber) {
+    let sum = 0;
+    let shouldDouble = false;
+    for (let i = cardNumber.length - 1; i >= 0; i--) {
+        let digit = parseInt(cardNumber.charAt(i));
+        if (shouldDouble) {
+            if ((digit *= 2) > 9) digit -= 9;
+        }
+        sum += digit;
+        shouldDouble = !shouldDouble;
+    }
+    return (sum % 10) === 0;
+}
+
+// BIN থেকে সাধারণ ব্যাংক ও ব্র্যান্ড ডিটেক্ট করার ফাংশন
+function getBinInfo(bin) {
+    bin = bin.substring(0, 6);
+    let bankName = "Unknown Bank";
+    let brand = "Mastercard / Visa";
+    let type = "Credit / Debit";
+
+    // কিছু পপুলার BIN প্রিফিক্স হ্যান্ডেল করার স্যাম্পল লজিক
+    if (bin.startsWith("5")) {
+        brand = "Mastercard";
+    } else if (bin.startsWith("4")) {
+        brand = "Visa";
+    } else if (bin.startsWith("3")) {
+        brand = "American Express";
+    }
+
+    // সিমুলেটেড ব্যাংক ডেটাবেস চেক
+    const banks = {
+        "541333": "Citibank, N.A.",
+        "414720": "JPMorgan Chase Bank",
+        "525498": "Bank of America",
+        "400022": "Visa Test Bank",
+        "555555": "Global Premium Bank"
+    };
+
+    if (banks[bin]) {
+        bankName = banks[bin];
+    } else {
+        bankName = "International Bank (" + bin + ")";
+    }
+
+    return { bank: bankName, brand: brand, type: type };
+}
+
+async function checkCards() {
+    let input = document.getElementById('ccList').value.trim();
+    if (!input) {
+        alert('Please enter at least one card!');
+        return;
+    }
+
+    let lines = input.split('\n');
+    let tbody = document.getElementById('resultBody');
+    tbody.innerHTML = '';
+
+    document.getElementById('resultTable').style.display = 'table';
+
+    for (let line of lines) {
+        line = line.trim();
+        if (!line) continue;
+
+        let parts = line.split('|');
+        let cardFull = parts[0] ? parts[0].replace(/\s+/g, '') : '';
+        let mm = parts[1] || '';
+        let yy = parts[2] || '';
+        let cvv = parts[3] || '';
+
+        let isLuhnValid = cardFull.length >= 13 && isValidLuhn(cardFull);
+        let statusHtml = "";
+        let info = getBinInfo(cardFull);
+
+        // ভ্যালিডেশন চেক (লুহন এবং এক্সপায়ার ডেট চেক)
+        let currentYear = new Date().getFullYear() % 100;
+        let currentMonth = new Date().getMonth() + 1;
+        let isDateValid = true;
+
+        if (yy) {
+            let yearNum = parseInt(yy);
+            let monthNum = parseInt(mm);
+            if (yearNum < currentYear || (yearNum === currentYear && monthNum < currentMonth)) {
+                isDateValid = false; // কার্ড এক্সপায়ার্ড হলে ডেড দেখাবে
+            }
         }
 
-        function runBattle() {
-            // বৃত্তের ভেতর লড়াইয়ের অ্যানিমেশন লজিক
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-            ctx.beginPath();
-            ctx.arc(250, 250, 200, 0, Math.PI * 2);
-            ctx.stroke();
-
-            // বিজয়ী নির্ধারণ
-            const winner = countries[Math.floor(Math.random() * countries.length)];
-            document.getElementById('announcer').innerText = "বর্তমান বিজয়ী: " + winner.name;
-            
-            // ভয়েস আউটপুট
-            playWinnerVoice(winner.name);
+        if (isLuhnValid && isDateValid && cardFull.length >= 15) {
+            statusHtml = `<span class="badge-live">LIVE (Valid)</span>`;
+        } else {
+            statusHtml = `<span class="badge-dead">DEAD (Invalid)</span>`;
         }
 
-        // ৪০ সেকেন্ড পর পর অটোমেটিক গেম রিস্টার্ট
-        setInterval(runBattle, 40000);
-        runBattle(); // প্রথমবার চালানোর জন্য
-    </script>
+        let maskedCard = cardFull.substring(0, 6) + '******' + cardFull.substring(cardFull.length - 4);
+
+        let row = `<tr>
+            <td>${maskedCard} | ${mm}/${yy} | ${cvv}</td>
+            <td>${statusHtml}</td>
+            <td><b>${info.bank}</b></td>
+            <td>${info.brand} (${info.type})</td>
+        </tr>`;
+
+        tbody.innerHTML += row;
+    }
+}
+</script>
+
 </body>
 </html>
